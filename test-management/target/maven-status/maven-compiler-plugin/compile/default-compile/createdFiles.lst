@@ -26,6 +26,7 @@ com\testmgmt\service\ReportingService$DefectSummaryReport.class
 com\testmgmt\service\UserDetailsServiceImpl.class
 com\testmgmt\exception\GlobalExceptionHandler$JiraIntegrationException.class
 com\testmgmt\dto\request\DefectDTOs.class
+com\testmgmt\service\AdminBootstrapService.class
 com\testmgmt\controller\ProjectController.class
 com\testmgmt\entity\User$UserBuilder.class
 com\testmgmt\service\CodeSequenceService.class

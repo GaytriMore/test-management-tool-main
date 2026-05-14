@@ -2,14 +2,18 @@ package com.testmgmt.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Table(name = "defects")
-@Getter @Setter @Builder
-@NoArgsConstructor @AllArgsConstructor
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class Defect extends BaseEntity {
 
     @Column(unique = true, nullable = false, length = 20)
@@ -31,6 +35,7 @@ public class Defect extends BaseEntity {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
+    @Builder.Default
     private DefectStatus status = DefectStatus.NEW;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -79,7 +84,27 @@ public class Defect extends BaseEntity {
     @Builder.Default
     private List<DefectComment> comments = new ArrayList<>();
 
-    public enum Severity       { CRITICAL, HIGH, MEDIUM, LOW }
-    public enum DefectPriority { P1, P2, P3, P4 }
-    public enum DefectStatus   { NEW, OPEN, IN_PROGRESS, FIXED, RETEST, CLOSED, REJECTED }
+    public enum Severity {
+        CRITICAL,
+        HIGH,
+        MEDIUM,
+        LOW
+    }
+
+    public enum DefectPriority {
+        P1,
+        P2,
+        P3,
+        P4
+    }
+
+    public enum DefectStatus {
+        NEW,
+        OPEN,
+        IN_PROGRESS,
+        FIXED,
+        RETEST,
+        CLOSED,
+        REJECTED
+    }
 }

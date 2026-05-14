@@ -5,8 +5,11 @@ import lombok.*;
 
 @Entity
 @Table(name = "users")
-@Getter @Setter @Builder
-@NoArgsConstructor @AllArgsConstructor
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class User extends BaseEntity {
 
     @Column(unique = true, nullable = false, length = 50)
@@ -29,7 +32,13 @@ public class User extends BaseEntity {
     private String team;
 
     @Column(name = "is_active", nullable = false)
+    @Builder.Default
     private boolean active = true;
 
-    public enum UserRole { ADMIN, MANAGER, TESTER, VIEWER }
+    public enum UserRole {
+        ADMIN,
+        MANAGER,
+        TESTER,
+        VIEWER
+    }
 }

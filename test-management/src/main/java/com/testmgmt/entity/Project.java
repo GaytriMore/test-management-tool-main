@@ -5,8 +5,11 @@ import lombok.*;
 
 @Entity
 @Table(name = "projects")
-@Getter @Setter @Builder
-@NoArgsConstructor @AllArgsConstructor
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class Project extends BaseEntity {
 
     @Column(unique = true, nullable = false, length = 20)
@@ -23,5 +26,6 @@ public class Project extends BaseEntity {
     private User owner;
 
     @Column(name = "is_active", nullable = false)
+    @Builder.Default
     private boolean active = true;
 }

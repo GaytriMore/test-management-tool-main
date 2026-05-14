@@ -23,19 +23,33 @@ public class GlobalExceptionHandler {
 
     // ── Custom exceptions ─────────────────────────────────────
     public static class ResourceNotFoundException extends RuntimeException {
-        public ResourceNotFoundException(String msg) { super(msg); }
+        public ResourceNotFoundException(String msg) {
+            super(msg);
+        }
     }
+
     public static class ConflictException extends RuntimeException {
-        public ConflictException(String msg) { super(msg); }
+        public ConflictException(String msg) {
+            super(msg);
+        }
     }
+
     public static class InvalidStatusTransitionException extends RuntimeException {
-        public InvalidStatusTransitionException(String msg) { super(msg); }
+        public InvalidStatusTransitionException(String msg) {
+            super(msg);
+        }
     }
+
     public static class JiraIntegrationException extends RuntimeException {
-        public JiraIntegrationException(String msg) { super(msg); }
+        public JiraIntegrationException(String msg) {
+            super(msg);
+        }
     }
+
     public static class RateLimitException extends RuntimeException {
-        public RateLimitException() { super("Rate limit exceeded"); }
+        public RateLimitException() {
+            super("Rate limit exceeded");
+        }
     }
 
     // ── Handlers ─────────────────────────────────────────────
@@ -126,10 +140,10 @@ public class GlobalExceptionHandler {
     }
 
     public record ErrorResponse(
-        String error,
-        String message,
-        int code,
-        List<String> fields,
-        Instant timestamp
-    ) {}
+            String error,
+            String message,
+            int code,
+            List<String> fields,
+            Instant timestamp) {
+    }
 }

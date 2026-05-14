@@ -1,4 +1,4 @@
-$base = 'http://localhost:8081'
+$base = 'http://localhost:8080'
 
 function Call-Api {
     param(
@@ -63,6 +63,9 @@ function Call-Api {
 
 $out = @()
 
+# README "Step 5: Verify It's Running" — public actuator (no JWT)
+$out += Call-Api -Name 'actuator.health' -Method 'GET' -Path '/actuator/health' -Token $null -Body $null
+
 $loginBody = @{ email = 'admin@testmgmt.com'; password = 'Admin@123' }
 $login = Call-Api -Name 'auth.login' -Method 'POST' -Path '/api/v1/auth/login' -Token $null -Body $loginBody
 $out += $login
@@ -99,7 +102,8 @@ $tcCreate = Call-Api -Name 'testcases.create' -Method 'POST' -Path '/api/v1/test
 $out += $tcCreate
 $testCaseId = ($tcCreate.response | ConvertFrom-Json).testCaseId
 
-$out += Call-Api -Name 'testcases.list' -Method 'GET' -Path ("/api/v1/testcases?projectId=$projectId&page=0&size=20") -Token $token -Body $null
+# README: GET .../testcases?projectId=&priority=HIGH&status=DRAFT&page=0&size=20 (matches state right after create)
+$out += Call-Api -Name 'testcases.list' -Method 'GET' -Path ("/api/v1/testcases?projectId=$projectId&priority=HIGH&status=DRAFT&page=0&size=20") -Token $token -Body $null
 $out += Call-Api -Name 'testcases.get' -Method 'GET' -Path ("/api/v1/testcases/$testCaseId") -Token $token -Body $null
 $out += Call-Api -Name 'testcases.update' -Method 'PUT' -Path ("/api/v1/testcases/$testCaseId") -Token $token -Body @{
     title = 'TC Login Updated'
@@ -169,13 +173,16 @@ $defCreate = Call-Api -Name 'defects.create' -Method 'POST' -Path '/api/v1/defec
 $out += $defCreate
 $defectId = ($defCreate.response | ConvertFrom-Json).defectId
 
-$out += Call-Api -Name 'defects.list' -Method 'GET' -Path ("/api/v1/defects?projectId=$projectId&page=0&size=20") -Token $token -Body $null
+# README: GET .../defects?projectId=&severity=HIGH&status=NEW,OPEN  (Spring: repeat status param)
+$out += Call-Api -Name 'defects.list' -Method 'GET' -Path ("/api/v1/defects?projectId=$projectId&severity=HIGH&status=NEW&status=OPEN&page=0&size=20") -Token $token -Body $null
 $out += Call-Api -Name 'defects.status' -Method 'PATCH' -Path ("/api/v1/defects/$defectId/status") -Token $token -Body @{ status = 'OPEN'; comment = 'triaged' }
 $out += Call-Api -Name 'defects.jiraSync' -Method 'POST' -Path ("/api/v1/defects/$defectId/jira-sync") -Token $token -Body $null
 
-$out += Call-Api -Name 'reports.executionSummary' -Method 'GET' -Path ("/api/v1/reports/execution-summary?projectId=$projectId") -Token $token -Body $null
+# README: execution-summary?projectId=&sprintId=&environment=UAT (optional date range uses controller defaults)
+$out += Call-Api -Name 'reports.executionSummary' -Method 'GET' -Path ("/api/v1/reports/execution-summary?projectId=$projectId&sprintId=SPR-API&environment=UAT") -Token $token -Body $null
 $out += Call-Api -Name 'reports.defectSummary' -Method 'GET' -Path ("/api/v1/reports/defect-summary?projectId=$projectId") -Token $token -Body $null
-$out += Call-Api -Name 'reports.trends' -Method 'GET' -Path ("/api/v1/reports/trends?projectId=$projectId&metricType=defects&groupBy=week") -Token $token -Body $null
+# README: trends?projectId=&groupBy=week&dateFrom=&dateTo=  (metricType defaults to defects in API)
+$out += Call-Api -Name 'reports.trends' -Method 'GET' -Path ("/api/v1/reports/trends?projectId=$projectId&groupBy=week") -Token $token -Body $null
 
 $out += Call-Api -Name 'exports.execution' -Method 'GET' -Path ("/api/v1/reports/execution-summary/export?runId=$runId&format=pdf") -Token $token -Body $null
 $out += Call-Api -Name 'exports.defect' -Method 'GET' -Path ("/api/v1/reports/defect-summary/export?projectId=$projectId") -Token $token -Body $null

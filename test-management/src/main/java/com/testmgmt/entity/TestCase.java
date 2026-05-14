@@ -9,8 +9,11 @@ import java.util.List;
 
 @Entity
 @Table(name = "test_cases")
-@Getter @Setter @Builder
-@NoArgsConstructor @AllArgsConstructor
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class TestCase extends BaseEntity {
 
     @Column(unique = true, nullable = false, length = 20)
@@ -35,10 +38,12 @@ public class TestCase extends BaseEntity {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
+    @Builder.Default
     private Priority priority = Priority.MEDIUM;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
+    @Builder.Default
     private TestStatus status = TestStatus.DRAFT;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -55,6 +60,11 @@ public class TestCase extends BaseEntity {
     @Builder.Default
     private List<TestStep> steps = new ArrayList<>();
 
-    public enum Priority   { CRITICAL, HIGH, MEDIUM, LOW }
-    public enum TestStatus { DRAFT, READY, DEPRECATED }
+    public enum Priority {
+        CRITICAL, HIGH, MEDIUM, LOW
+    }
+
+    public enum TestStatus {
+        DRAFT, READY, DEPRECATED
+    }
 }

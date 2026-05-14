@@ -11,8 +11,11 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "audit_logs")
-@Getter @Setter @Builder
-@NoArgsConstructor @AllArgsConstructor
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class AuditLog {
 
     @Id
@@ -41,5 +44,6 @@ public class AuditLog {
     private User performedBy;
 
     @Column(name = "performed_at", nullable = false)
+    @Builder.Default
     private Instant performedAt = Instant.now();
 }

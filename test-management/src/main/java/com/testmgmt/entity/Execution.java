@@ -2,12 +2,16 @@ package com.testmgmt.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+
 import java.time.Instant;
 
 @Entity
 @Table(name = "executions")
-@Getter @Setter @Builder
-@NoArgsConstructor @AllArgsConstructor
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class Execution extends BaseEntity {
 
     @Column(unique = true, nullable = false, length = 20)
@@ -23,6 +27,7 @@ public class Execution extends BaseEntity {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
+    @Builder.Default
     private ExecResult result = ExecResult.IN_PROGRESS;
 
     @Column(name = "actual_result", columnDefinition = "TEXT")
@@ -41,5 +46,11 @@ public class Execution extends BaseEntity {
     @Column(name = "duration_secs")
     private Integer durationSecs;
 
-    public enum ExecResult { PASSED, FAILED, BLOCKED, SKIPPED, IN_PROGRESS }
+    public enum ExecResult {
+        PASSED,
+        FAILED,
+        BLOCKED,
+        SKIPPED,
+        IN_PROGRESS
+    }
 }

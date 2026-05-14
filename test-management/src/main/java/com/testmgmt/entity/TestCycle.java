@@ -7,8 +7,11 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "test_cycles")
-@Getter @Setter @Builder
-@NoArgsConstructor @AllArgsConstructor
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class TestCycle {
 
     @Id

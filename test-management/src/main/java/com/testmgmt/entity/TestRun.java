@@ -2,12 +2,16 @@ package com.testmgmt.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+
 import java.time.Instant;
 
 @Entity
 @Table(name = "test_runs")
-@Getter @Setter @Builder
-@NoArgsConstructor @AllArgsConstructor
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class TestRun extends BaseEntity {
 
     @Column(unique = true, nullable = false, length = 20)
@@ -33,9 +37,11 @@ public class TestRun extends BaseEntity {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
+    @Builder.Default
     private RunStatus status = RunStatus.NOT_STARTED;
 
     @Column(name = "total_tests")
+    @Builder.Default
     private int totalTests = 0;
 
     @Column(name = "started_at")
@@ -48,5 +54,10 @@ public class TestRun extends BaseEntity {
     @JoinColumn(name = "created_by")
     private User createdBy;
 
-    public enum RunStatus { NOT_STARTED, IN_PROGRESS, COMPLETED, ABORTED }
+    public enum RunStatus {
+        NOT_STARTED,
+        IN_PROGRESS,
+        COMPLETED,
+        ABORTED
+    }
 }
