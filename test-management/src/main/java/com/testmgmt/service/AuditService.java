@@ -11,7 +11,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -41,7 +40,6 @@ public class AuditService {
                 .oldValue(oldValue)
                 .newValue(newValue)
                 .performedBy(performer)
-                .performedAt(Instant.now())
                 .build();
 
             auditLogRepo.save(entry);
