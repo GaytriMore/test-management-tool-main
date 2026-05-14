@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.Instant;
 import java.util.Map;
@@ -11,6 +13,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "audit_logs")
+@EntityListeners(AuditingEntityListener.class)
 @Getter
 @Setter
 @Builder
@@ -43,7 +46,7 @@ public class AuditLog {
     @JoinColumn(name = "performed_by")
     private User performedBy;
 
-    @Column(name = "performed_at", nullable = false)
-    @Builder.Default
-    private Instant performedAt = Instant.now();
+    @CreatedDate
+    @Column(name = "performed_at", nullable = false, updatable = false)
+    private Instant performedAt;
 }
